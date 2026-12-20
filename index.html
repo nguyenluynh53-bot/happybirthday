@@ -467,7 +467,19 @@
   </main>
 
   <script>
-    const BIRTHDAY_DATA = {"recipient": "Minh Thùy", "wish": "Happy Birthday Minh Thùy! 🎂💗\n\nChúc Thùy tuổi mới luôn vui vẻ, nhiều sức khỏe, học hành thuận lợi và làm gì cũng gặp may mắn. Mong rằng những điều Thùy đang cố gắng sẽ sớm có kết quả thật tốt, những dự định đều sẽ thành hiện thực. Chúc cậu có thêm thật nhiều trải nghiệm đáng nhớ, gặp được nhiều người tốt và lúc nào cũng giữ được năng lượng tích cực của mình.\n\nTuổi mới thật rực rỡ nhé! Có một ngày sinh nhật thật vui và đáng nhớ! 🎀", "images": ["./photo1.jpg", "./photo2.jpg", "./photo3.jpg", "./photo4.jpg", "./photo5.jpg", "./photo6.jpg", "./photo7.jpg"]};
+    const BIRTHDAY_DATA = {
+      recipient: "Minh Thùy",
+      wish: "Happy Birthday Minh Thùy! 🎂💗\n\nChúc Thùy tuổi mới luôn vui vẻ, nhiều sức khỏe, học hành thuận lợi và làm gì cũng gặp may mắn. Mong rằng những điều Thùy đang cố gắng sẽ sớm có kết quả thật tốt, những dự định đều sẽ thành hiện thực. Chúc cậu có thêm thật nhiều trải nghiệm đáng nhớ, gặp được nhiều người tốt và lúc nào cũng giữ được năng lượng tích cực của mình.\n\nTuổi mới thật rực rỡ nhé! Có một ngày sinh nhật thật vui và đáng nhớ! 🎀",
+      images: [
+        "./photo1.jpg",
+        "./photo2.jpg",
+        "./photo3.jpg",
+        "./photo4.jpg",
+        "./photo5.jpg",
+        "./photo6.jpg",
+        "./photo7.jpg"
+      ]
+    };
 
     const floatingLayer = document.getElementById("floatingLayer");
     const icons = ["🐱", "🎀", "💗", "✨", "🌸", "🐾", "💜", "🩵"];
@@ -670,7 +682,7 @@
       if (imgs.length > 0) {
         const hero = document.createElement("div");
         hero.className = "hero-polaroid";
-        hero.innerHTML = `<img src="${imgs[0]}" alt="Ảnh chính sinh nhật Minh Thùy" /><div class="hero-caption">✨ Kỷ niệm chính của Minh Thùy 💗</div>`;
+        hero.innerHTML = `<img src="${imgs[0]}" alt="Ảnh chính sinh nhật Minh Thùy" onerror="this.closest('.hero-polaroid').style.display='none'" /><div class="hero-caption">✨ Kỷ niệm chính của Minh Thùy 💗</div>`;
         stage.appendChild(hero);
         setTimeout(() => hero.classList.add("show"), 120);
 
@@ -681,7 +693,7 @@
             const mini = document.createElement("div");
             mini.className = "polaroid-mini";
             mini.style.animationDelay = (idx * 0.45) + "s";
-            mini.innerHTML = `<img src="${src}" alt="Ảnh kỷ niệm ${idx + 2}" />`;
+            mini.innerHTML = `<img src="${src}" alt="Ảnh kỷ niệm ${idx + 2}" onerror="this.closest('.polaroid-mini').style.display='none'" />`;
             orbit.appendChild(mini);
             setTimeout(() => mini.classList.add("show"), 260 + idx * 140);
           });
