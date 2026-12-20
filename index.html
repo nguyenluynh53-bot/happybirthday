@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Birthday Magic 🎀 Quà Sinh Nhật Tương Tác</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* ========== PHONG CÁCH PASTEL & FONT TREBUCHET MS ========== */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: "Trebuchet MS", "Segoe UI", Tahoma, sans-serif;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background: linear-gradient(-45deg, #ffd6e8, #e6d6ff, #d4f1ff, #ffe4f3);
+            background-size: 400% 400%;
+            animation: gradientFlow 14s ease infinite;
+            color: #5b325f;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Thẻ glassmorphism bo tròn mềm mại */
+        .pastel-card {
+            background: rgba(255, 255, 255, 0.74);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 2px solid rgba(255, 255, 255, 0.88);
+            box-shadow: 0 12px 36px rgba(186, 122, 194, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+            border-radius: 28px;
+        }
+
+        /* Nút bấm pastel có hiệu ứng nổi */
+        .btn-magic {
+            transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 6px 16px rgba(190, 120, 190, 0.28);
+            cursor: pointer;
+            user-select: none;
+        }
+        .btn-magic:hover:not(:disabled) {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 10px 22px rgba(190, 120, 190, 0.36);
+        }
+        .btn-magic:active:not(:disabled) {
+            transform: translateY(1px) scale(0.97);
+        }
+        .btn-magic:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .btn-pink {
+            background: linear-gradient(135deg, #ff99c8, #ff70a6);
+            color: white;
+        }
+        .btn-purple {
+            background: linear-gradient(135deg, #c89bff, #a36dff);
+            color: white;
+        }
+        .btn-blue {
+            background: linear-gradient(135deg, #8ecae6, #62b6ff);
+            color: white;
+        }
+
+        /* Hiệu ứng emoji bay lơ lửng nền */
+        .floating-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .floating-emoji {
+            position: absolute;
+            bottom: -50px;
+            opacity: 0.75;
+            animation: floatUp linear infinite;
+            filter: drop-shadow(0 4px 6px rgba(255, 130, 180, 0.25));
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+            15% { opacity: 0.8; }
+            85% { opacity: 0.75; }
+            100% { transform: translateY(-115vh) rotate(360deg) scale(1.1); opacity: 0; }
+        }
+
+        /* Hiệu ứng hộp quà rung nhẹ */
+        .gift-wiggle {
+            animation: giftWiggle 2.2s ease-in-out infinite;
+            transform-origin: center bottom;
+        }
+        @keyframes giftWiggle {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            15% { transform: rotate(-6deg) scale(1.04); }
+            30% { transform: rotate(6deg) scale(1.04); }
+            45% { transform: rotate(-4deg) scale(1.02); }
+            60% { transform: rotate(4deg) scale(1.02); }
+            75% { transform: rotate(0deg) scale(1); }
+        }
+
+        /* Hiệu ứng mở nắp hộp quà */
+        .gift-open-anim {
+            animation: giftPopOpen 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes giftPopOpen {
+            0% { transform: scale(1) rotate(0); opacity: 1; }
+            40% { transform: scale(1.3) rotate(-8deg); opacity: 1; }
+            100% { transform: scale(2.1) translateY(-40px); opacity: 0; }
+        }
+
+        /* Hiệu ứng xuất hiện lần lượt */
+        .fade-in-pop {
+            animation: fadeInPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+            opacity: 0;
+        }
+        @keyframes fadeInPop {
+            0% { opacity: 0; transform: scale(0.78) translateY(18px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* Sóng nhạc nhún nhảy */
+        .music-playing .music-bar {
+            animation: musicBounce 0.75s ease-in-out infinite alternate;
+        }
+        .music-playing .music-bar:nth-child(2) { animation-delay: 0.2s; }
+        .music-playing .music-bar:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes musicBounce {
+            0% { height: 4px; }
+            100% { height: 15px; }
+        }
+
+        /* Hiệu ứng bóng bay game 2 */
+        .balloon-bob {
+            animation: balloonBob 3s ease-in-out infinite;
+        }
+        @keyframes balloonBob {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+
+        /* Khung Polaroid bay lơ lửng quanh ảnh chính */
+        .polaroid {
+            background: #ffffff;
+            padding: 8px 8px 26px 8px;
+            border-radius: 10px;
+            box-shadow: 0 12px 28px rgba(150, 90, 160, 0.28);
+            border: 1px solid rgba(255, 220, 235, 0.9);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .polaroid:hover {
+            transform: scale(1.12) rotate(0deg) !important;
+            z-index: 40;
+            box-shadow: 0 18px 36px rgba(255, 112, 166, 0.42);
+        }
+
+        .polaroid-float {
+            animation: polaroidDrift 6.5s ease-in-out infinite;
+        }
+        @keyframes polaroidDrift {
+            0%, 100% { transform: translate(0, 0) rotate(var(--rot, -6deg)); }
+            50% { transform: translate(var(--dx, 6px), var(--dy, -10px)) rotate(calc(var(--rot, -6deg) + 4deg)); }
+        }
+
+        /* Chuyển động lấp lánh */
+        .sparkle {
+            animation: sparkleTwinkle 1.8s ease-in-out infinite;
+        }
+        @keyframes sparkleTwinkle {
+            0%, 100% { opacity: 0.3; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.25); }
+        }
+
+        /* Canvas pháo giấy */
+        #confettiCanvas {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 80;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Toast thông báo thay cho alert() */
+        #toastBox {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            z-index: 120;
+            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+            opacity: 0;
+            pointer-events: none;
+        }
+        #toastBox.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="relative">
+
+    <!-- ==================== LỚP EMOJI BAY LƠ LỬNG NỀN ==================== -->
+    <div id="floatingLayer" class="floating-layer"></div>
+
+    <!-- ==================== CANVAS PHÁO GIẤY CONFETTI ==================== -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- ==================== NÚT NHẠC NỔI CỐ ĐỊNH GÓC PHẢI TRÊN ==================== -->
+    <button id="floatingMusicBtn"
+            onclick="toggleGlobalMusic()"
+            class="hidden fixed top-4 right-4 z-[95] pastel-card px-4 py-2.5 rounded-full btn-magic flex items-center gap-2 text-sm font-bold text-pink-600 shadow-lg"
+            aria-label="Bật hoặc tắt nhạc nền">
+        <span id="musicIcon">🎵</span>
+        <span id="musicWave" class="hidden items-end gap-[2px] h-4">
+            <span class="music-bar w-1 h-2 bg-pink-500 rounded-full"></span>
+            <span class="music-bar w-1 h-3 bg-purple-500 rounded-full"></span>
+            <span class="music-bar w-1 h-2 bg-sky-500 rounded-full"></span>
+        </span>
+        <span id="musicLabel" class="hidden sm:inline">Đang phát</span>
+    </button>
+
+    <!-- ==================== TOAST THÔNG BÁO ==================== -->
+    <div id="toastBox" class="pastel-card px-5 py-3 rounded-full flex items-center gap-2 shadow-xl text-sm font-bold text-[#6b3e6b] max-w-[90vw] text-center">
+        <span id="toastIcon">🎀</span>
+        <span id="toastMsg">Thông báo</span>
+    </div>
+
+    <!-- ==================== NỘI DUNG CHÍNH ==================== -->
+    <main class="relative z-10 min-h-screen w-full flex flex-col items-center justify-center px-4 py-8 sm:py-12">
+
+        <!-- ================================================================
+             0. MÀN HÌNH ĐANG TẢI DỮ LIỆU TỪ ĐÁM MÂY (?id=...)
+             ================================================================ -->
+        <section id="loadingView" class="hidden w-full max-w-md text-center pastel-card p-8 fade-in-pop">
+            <div class="text-5xl mb-4 animate-bounce">🎁</div>
+            <h2 class="text-xl font-extrabold text-pink-600 mb-2">Đang mở hộp quà bí mật...</h2>
+            <p class="text-sm text-[#7c5c80]">Vui lòng chờ một xíu để tải lời chúc và hình ảnh kỷ niệm nhé 💖</p>
+        </section>
+
+        <!-- ================================================================
+             0.5. MÀN HÌNH LỖI KHÔNG TÌM THẤY THIỆP
+             ================================================================ -->
+        <section id="errorView" class="hidden w-full max-w-md text-center pastel-card p-8 fade-in-pop">
+            <div class="text-5xl mb-3">😿</div>
+            <h2 class="text-xl font-extrabold text-rose-600 mb-2">Không tìm thấy món quà</h2>
+            <p id="errorMessage" class="text-sm text-[#7c5c80] mb-5">Đường link này có thể bị lỗi hoặc chưa được lưu đúng cách.</p>
+            <button type="button" onclick="window.location.href = window.location.origin + window.location.pathname"
+                    class="px-6 py-3 rounded-full btn-magic btn-pink text-sm font-bold">
+                🎀 Tạo món quà mới
+            </button>
+        </section>
+
+        <!-- ================================================================
+             1. CHẾ ĐỘ NGƯỜI TẠO (MẶC ĐỊNH KHI KHÔNG CÓ ?id=...)
+             ================================================================ -->
+        <section id="creatorView" class="hidden w-full max-w-2xl pastel-card p-6 sm:p-8 fade-in-pop">
+            <div class="text-center mb-6">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100/90 text-pink-600 text-xs font-bold mb-3 border border-pink-200">
+                    <span>🎀</span> BIRTHDAY MAGIC CREATOR <span>🐱</span>
+                </div>
+                <h1 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-sky-500">
+                    Tạo Quà Sinh Nhật Diệu Kỳ
+                </h1>
+                <p class="text-sm text-[#7c5c80] mt-2">
+                    Lưu trữ thiệp thật trên đám mây để gửi link cho người thương mở trên mọi thiết bị 💖
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Tên người nhận & người gửi -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-bold text-[#6b3e6b] mb-1.5">🎂 Tên người nhận *</label>
+                        <input id="recipientName" type="text" placeholder="Ví dụ: Ngọc Anh"
+                               class="w-full px-4 py-3 rounded-2xl bg-white/85 border-2 border-pink-200 focus:border-pink-400 focus:outline-none text-sm font-semibold transition">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold text-[#6b3e6b] mb-1.5">💌 Tên người gửi *</label>
+                        <input id="senderName" type="text" placeholder="Ví dụ: Minh Khôi"
+                               class="w-full px-4 py-3 rounded-2xl bg-white/85 border-2 border-purple-200 focus:border-purple-400 focus:outline-none text-sm font-semibold transition">
+                    </div>
+                </div>
+
+                <!-- Lời chúc sinh nhật -->
+                <div>
+                    <label class="block text-sm font-bold text-[#6b3e6b] mb-1.5">✨ Lời chúc sinh nhật</label>
+                    <textarea id="birthdayMessage" rows="3" placeholder="Chúc bạn tuổi mới thật nhiều sức khỏe, luôn rạng rỡ như nụ cười hôm nay và mọi điều ước đều trở thành hiện thực nhé! 🎉💖"
+                              class="w-full px-4 py-3 rounded-2xl bg-white/85 border-2 border-sky-200 focus:border-sky-400 focus:outline-none text-sm leading-relaxed transition"></textarea>
+                </div>
+
+                <!-- Tải tối đa 8 hình ảnh -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="text-sm font-bold text-[#6b3e6b]">📸 Ảnh kỷ niệm (Tối đa 8 ảnh)</label>
+                        <span id="photoCountLabel" class="text-xs font-bold text-pink-500">0 / 8</span>
+                    </div>
+                    <label class="w-full flex flex-col items-center justify-center gap-1 py-4 px-4 rounded-2xl bg-white/70 border-2 border-dashed border-pink-300 hover:bg-pink-50/80 cursor-pointer transition">
+                        <span class="text-2xl">🖼️</span>
+                        <span class="text-sm font-bold text-pink-600">Bấm để chọn ảnh từ điện thoại / máy tính</span>
+                        <span class="text-[11px] text-[#8a6a8e]">Ảnh đầu tiên là ảnh chính ở giữa • Tự động nén JPEG 0.65 siêu nhẹ</span>
+                        <input id="photoInput" type="file" accept="image/*" multiple class="hidden" onchange="handlePhotosUpload(event)">
+                    </label>
+                    <div id="photoPreviewGrid" class="grid grid-cols-4 gap-2.5 mt-3"></div>
+                </div>
+
+                <!-- Nhạc nền 3 tầng + Nghe thử -->
+                <div>
+                    <label class="block text-sm font-bold text-[#6b3e6b] mb-1.5">🎵 Nhạc nền sinh nhật</label>
+                    <div class="flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+                        <label class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-white/85 border-2 border-purple-200 hover:bg-purple-50 cursor-pointer text-sm font-bold text-purple-600 transition">
+                            <span>🎶</span>
+                            <span id="musicFileName" class="truncate">Chọn MP3 / M4A / WAV / OGG</span>
+                            <input id="musicInput" type="file" accept="audio/*" class="hidden" onchange="handleMusicUpload(event)">
+                        </label>
+                        <button type="button" id="previewMusicBtn" onclick="toggleCreatorPreviewMusic()"
+                                class="px-4 py-2.5 rounded-2xl btn-magic btn-pink text-sm font-bold whitespace-nowrap">
+                            ▶️ Nghe thử nhạc
+                        </button>
+                        <button type="button" id="clearMusicBtn" onclick="clearCustomMusic()"
+                                class="hidden px-3 py-2.5 rounded-2xl bg-rose-100 text-rose-600 text-xs font-bold hover:bg-rose-200 transition whitespace-nowrap">
+                            Xóa file
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-[#7c5c80] mt-1.5 leading-snug">
+                        💡 Hỗ trợ tự động: (1) File nhạc bạn tải lên (nếu ≤ 250KB sẽ lưu kèm đám mây) → (2) File <code>./birthday.mp3</code> cùng thư mục → (3) Hộp nhạc <b>Happy Birthday</b> (Web Audio API).
+                    </p>
+                </div>
+
+                <!-- Nút hành động chính -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3">
+                    <button type="button" onclick="previewGift()"
+                            class="w-full py-3.5 px-6 rounded-full btn-magic btn-purple font-bold text-base flex items-center justify-center gap-2">
+                        <span>👀</span> Xem thử
+                    </button>
+                    <button type="button" id="createLinkBtn" onclick="generateShareLink()"
+                            class="w-full py-3.5 px-6 rounded-full btn-magic btn-blue font-bold text-base flex items-center justify-center gap-2">
+                        <span>🔗</span> Tạo &amp; Lấy Link Chia Sẻ
+                    </button>
+                </div>
+
+                <!-- Khu vực hiển thị trạng thái lưu & link chia sẻ thật -->
+                <div id="shareResultBox" class="hidden mt-4 p-4 rounded-2xl bg-white/92 border-2 border-pink-200 space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="shareStatusText" class="text-xs font-bold text-pink-600">🎉 Đã lưu thành công lên đám mây!</span>
+                        <span id="shareDocIdBadge" class="text-[10px] font-mono bg-purple-100 text-purple-600 px-2 py-0.5 rounded-full"></span>
+                    </div>
+                    <div class="flex gap-2">
+                        <input id="shareLinkInput" type="text" readonly
+                               class="flex-1 px-3 py-2 rounded-xl bg-pink-50 border border-pink-200 text-xs font-mono text-[#5b325f] focus:outline-none">
+                        <button type="button" onclick="copyShareLink()"
+                                class="px-4 py-2 rounded-xl btn-magic btn-pink text-xs font-bold whitespace-nowrap">
+                            Sao chép link
+                        </button>
+                    </div>
+                    <p id="shareMusicNotice" class="hidden text-[11px] text-amber-600 font-semibold"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             2. CHẾ ĐỘ NGƯỜI NHẬN - MÀN HÌNH MỞ HỘP QUÀ
+             ================================================================ -->
+        <section id="giftIntroView" class="hidden w-full max-w-lg text-center pastel-card p-8 sm:p-10 fade-in-pop">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-100/90 text-purple-600 text-xs font-bold mb-4">
+                <span>🎀</span> CÓ MỘT BẤT NGỜ DÀNH CHO BẠN <span>🎀</span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-sky-500 mb-2">
+                Happy Birthday!
+            </h1>
+            <p id="introGreeting" class="text-base sm:text-lg font-bold text-[#6b3e6b] mb-6">
+                Gửi đến bạn một hộp quà bí mật thật đặc biệt 🐱💖
+            </p>
+
+            <!-- Hộp quà bí mật SVG đáng yêu -->
+            <div id="giftBoxWrapper" onclick="openGiftBox()" class="cursor-pointer inline-block my-4 select-none gift-wiggle" title="Bấm để mở quà!">
+                <svg class="w-40 h-40 sm:w-48 sm:h-48 mx-auto drop-shadow-xl" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="100" cy="178" rx="64" ry="12" fill="rgba(190,120,190,0.22)"/>
+                    <rect x="40" y="92" width="120" height="82" rx="14" fill="url(#boxGrad)" stroke="#ffffff" stroke-width="4"/>
+                    <rect x="88" y="92" width="24" height="82" fill="url(#ribbonGrad)"/>
+                    <rect x="30" y="64" width="140" height="34" rx="12" fill="url(#lidGrad)" stroke="#ffffff" stroke-width="4"/>
+                    <rect x="88" y="64" width="24" height="34" fill="url(#ribbonGrad)"/>
+                    <path d="M100 64 C78 24, 34 36, 54 64 Z" fill="#ff70a6" stroke="#fff" stroke-width="3"/>
+                    <path d="M100 64 C122 24, 166 36, 146 64 Z" fill="#ff70a6" stroke="#fff" stroke-width="3"/>
+                    <circle cx="100" cy="62" r="11" fill="#ffd6e8" stroke="#ff70a6" stroke-width="3"/>
+                    <text x="20" y="48" font-size="22">✨</text>
+                    <text x="158" y="52" font-size="20">💖</text>
+                    <text x="166" y="138" font-size="20">🐱</text>
+                    <defs>
+                        <linearGradient id="boxGrad" x1="40" y1="92" x2="160" y2="174" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#ffb3d9"/>
+                            <stop offset="1" stop-color="#d8b4fe"/>
+                        </linearGradient>
+                        <linearGradient id="lidGrad" x1="30" y1="64" x2="170" y2="98" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#ffd6e8"/>
+                            <stop offset="1" stop-color="#e9d5ff"/>
+                        </linearGradient>
+                        <linearGradient id="ribbonGrad" x1="88" y1="64" x2="112" y2="174" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#8ecae6"/>
+                            <stop offset="1" stop-color="#a36dff"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+
+            <div class="mt-6">
+                <button type="button" onclick="openGiftBox()"
+                        class="px-8 py-4 rounded-full btn-magic btn-pink text-lg font-extrabold tracking-wide inline-flex items-center gap-2 shadow-xl">
+                    <span>🎁</span> OPEN YOUR GIFT
+                </button>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             3. KHU VỰC 3 MINI GAME
+             ================================================================ -->
+        <section id="miniGamesView" class="hidden w-full max-w-xl pastel-card p-6 sm:p-8 fade-in-pop">
+            <div class="flex items-center justify-between mb-5">
+                <div class="flex items-center gap-2">
+                    <span class="text-xl">🎮</span>
+                    <span id="gameStepTitle" class="text-sm font-extrabold text-purple-600 uppercase tracking-wide">Thử thách 1 / 3</span>
+                </div>
+                <div class="flex gap-1.5">
+                    <span id="dot1" class="w-3.5 h-3.5 rounded-full bg-pink-500 transition-all"></span>
+                    <span id="dot2" class="w-3.5 h-3.5 rounded-full bg-pink-200 transition-all"></span>
+                    <span id="dot3" class="w-3.5 h-3.5 rounded-full bg-pink-200 transition-all"></span>
+                </div>
+            </div>
+
+            <!-- GAME 1: BẮT MÈO ĐÁNG YÊU -->
+            <div id="game1" class="text-center">
+                <h2 class="text-2xl font-extrabold text-pink-600 mb-1">1. Bắt mèo đáng yêu 🐱</h2>
+                <p class="text-sm text-[#7c5c80] mb-4">Bấm vào chú mèo đang chạy nhảy <b>5 lần</b> để mở khóa nhé!</p>
+                <div class="mb-3">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-pink-100 text-pink-600 font-bold text-sm">
+                        Đã bắt được: <span id="catScore">0</span> / 5
+                    </span>
+                </div>
+                <div id="catArena" class="relative w-full h-64 sm:h-72 rounded-3xl bg-gradient-to-br from-pink-50/90 via-purple-50/90 to-sky-50/90 border-2 border-white shadow-inner overflow-hidden">
+                    <button id="catBtn" type="button" onclick="catchCat()"
+                            class="absolute text-5xl sm:text-6xl select-none cursor-pointer transition-all duration-300 ease-out transform active:scale-75 focus:outline-none"
+                            style="top: 40%; left: 42%;" aria-label="Bắt chú mèo">
+                        🐱
+                    </button>
+                </div>
+            </div>
+
+            <!-- GAME 2: CHỌN BÓNG MAY MẮN -->
+            <div id="game2" class="hidden text-center">
+                <h2 class="text-2xl font-extrabold text-purple-600 mb-1">2. Chọn bóng may mắn 🎈</h2>
+                <p class="text-sm text-[#7c5c80] mb-5">Chạm vào 1 quả bóng bay bất kỳ để nhận lời nhắn bí mật!</p>
+                <div class="grid grid-cols-3 gap-4 my-6">
+                    <button type="button" onclick="pickBalloon(0, this)" class="balloon-bob flex flex-col items-center p-3 rounded-3xl bg-pink-50/80 border-2 border-pink-200 hover:bg-pink-100 btn-magic">
+                        <span class="text-5xl sm:text-6xl">🎈</span>
+                        <span class="text-xs font-bold text-pink-600 mt-1">Bóng Hồng</span>
+                    </button>
+                    <button type="button" onclick="pickBalloon(1, this)" class="balloon-bob flex flex-col items-center p-3 rounded-3xl bg-purple-50/80 border-2 border-purple-200 hover:bg-purple-100 btn-magic" style="animation-delay: 0.4s;">
+                        <span class="text-5xl sm:text-6xl">🟣</span>
+                        <span class="text-xs font-bold text-purple-600 mt-1">Bóng Tím</span>
+                    </button>
+                    <button type="button" onclick="pickBalloon(2, this)" class="balloon-bob flex flex-col items-center p-3 rounded-3xl bg-sky-50/80 border-2 border-sky-200 hover:bg-sky-100 btn-magic" style="animation-delay: 0.8s;">
+                        <span class="text-5xl sm:text-6xl">🔵</span>
+                        <span class="text-xs font-bold text-sky-600 mt-1">Bóng Xanh</span>
+                    </button>
+                </div>
+                <div id="balloonMessageBox" class="hidden mt-4 p-4 rounded-2xl bg-white/90 border-2 border-purple-200 fade-in-pop">
+                    <p id="balloonMessageText" class="text-sm sm:text-base font-bold text-purple-600"></p>
+                    <button type="button" onclick="goToGame(3)" class="mt-3 px-6 py-2.5 rounded-full btn-magic btn-purple text-sm font-bold">
+                        Tiếp tục thử thách cuối ➜
+                    </button>
+                </div>
+            </div>
+
+            <!-- GAME 3: ĐỐ VUI SINH NHẬT -->
+            <div id="game3" class="hidden text-center">
+                <h2 class="text-2xl font-extrabold text-sky-600 mb-1">3. Đố vui sinh nhật 🎂</h2>
+                <p class="text-sm text-[#7c5c80] mb-5">Hôm nay ai là người rạng rỡ, đáng yêu và đặc biệt nhất?</p>
+                <div class="grid grid-cols-1 gap-3 max-w-md mx-auto">
+                    <button type="button" onclick="answerQuiz(false)" class="py-3.5 px-5 rounded-2xl bg-white/85 border-2 border-pink-200 hover:bg-pink-50 font-bold text-sm text-[#6b3e6b] btn-magic">
+                        A. Chú mèo lười đang ngủ trưa 😴
+                    </button>
+                    <button type="button" onclick="answerQuiz(true)" class="py-3.5 px-5 rounded-2xl bg-white/85 border-2 border-sky-200 hover:bg-sky-50 font-bold text-sm text-[#6b3e6b] btn-magic">
+                        B. Chính là bạn — nhân vật chính hôm nay! 💖
+                    </button>
+                    <button type="button" onclick="answerQuiz(false)" class="py-3.5 px-5 rounded-2xl bg-white/85 border-2 border-purple-200 hover:bg-purple-50 font-bold text-sm text-[#6b3e6b] btn-magic">
+                        C. Cây bánh kem đang đợi được thổi nến 🕯️
+                    </button>
+                </div>
+                <div id="quizFeedback" class="hidden mt-4 text-sm font-bold"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             4. THIỆP SINH NHẬT CUỐI CÙNG (POLAROID BAY LƠ LỬNG)
+             ================================================================ -->
+        <section id="finalCardView" class="hidden w-full max-w-4xl text-center relative py-6">
+            <div class="sparkle text-2xl sm:text-3xl absolute -top-2 left-4 sm:left-10 pointer-events-none">✨</div>
+            <div class="sparkle text-2xl sm:text-3xl absolute top-4 right-4 sm:right-12 pointer-events-none" style="animation-delay: 0.6s;">💖</div>
+            <div class="sparkle text-2xl sm:text-3xl absolute bottom-10 left-6 sm:left-14 pointer-events-none" style="animation-delay: 1s;">🎀</div>
+            <div class="sparkle text-2xl sm:text-3xl absolute bottom-6 right-6 sm:right-14 pointer-events-none" style="animation-delay: 0.3s;">🐱</div>
+
+            <div class="pastel-card p-6 sm:p-10 fade-in-pop relative z-10">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-100 text-pink-600 text-xs font-bold mb-3">
+                    <span>🎉</span> MÓN QUÀ SINH NHẬT DÀNH RIÊNG CHO BẠN <span>🎉</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-500 via-purple-500 to-sky-500 tracking-wide">
+                    HAPPY BIRTHDAY
+                </h1>
+                <h2 id="finalRecipient" class="text-2xl sm:text-3xl font-extrabold text-[#6b3e6b] mt-2 mb-6">
+                    Bạn Yêu
+                </h2>
+
+                <!-- Ảnh chính ở giữa + Polaroid nhỏ bay xung quanh -->
+                <div class="relative w-full min-h-[270px] sm:min-h-[340px] flex items-center justify-center my-4">
+                    <div id="polaroidOrbit" class="absolute inset-0 pointer-events-none sm:pointer-events-auto"></div>
+
+                    <div id="mainPhotoFrame" class="relative z-20 polaroid max-w-[220px] sm:max-w-[260px] w-full fade-in-pop">
+                        <img id="mainPhotoImg"
+                             src=""
+                             alt="Ảnh sinh nhật chính"
+                             class="w-full aspect-square object-cover rounded-md bg-pink-50"
+                             onerror="this.src='https://placehold.co/400x400/ffd6e8/6b3e6b?text=Happy+Birthday'">
+                        <p class="text-xs font-bold text-pink-500 mt-2">💖 Kỷ niệm đẹp nhất</p>
+                    </div>
+                </div>
+
+                <!-- Lưới Polaroid phụ trên màn hình điện thoại nhỏ -->
+                <div id="mobilePolaroidGrid" class="flex sm:hidden flex-wrap justify-center gap-3 mt-4 mb-6"></div>
+
+                <!-- Lời chúc sinh nhật -->
+                <div class="max-w-xl mx-auto mt-6 p-5 sm:p-6 rounded-3xl bg-white/80 border-2 border-pink-100 shadow-inner">
+                    <p id="finalMessage" class="text-sm sm:text-base leading-relaxed text-[#5b325f] font-semibold whitespace-pre-line">
+                        Chúc mừng sinh nhật thật vui vẻ và tràn ngập niềm vui!
+                    </p>
+                    <div class="mt-4 pt-3 border-t border-pink-200/70 flex items-center justify-center gap-2 text-sm font-bold text-purple-600">
+                        <span>💌 Từ:</span>
+                        <span id="finalSender">Người Bí Mật</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 mt-6">
+                    <button type="button" onclick="toggleGlobalMusic()" class="px-5 py-2.5 rounded-full btn-magic btn-pink text-sm font-bold flex items-center gap-2">
+                        <span>🎵</span> Bật / Tắt nhạc
+                    </button>
+                    <button type="button" onclick="launchConfetti(120)" class="px-5 py-2.5 rounded-full btn-magic btn-purple text-sm font-bold flex items-center gap-2">
+                        <span>🎊</span> Bắn pháo giấy
+                    </button>
+                    <button type="button" id="backToCreatorBtn" onclick="backToCreator()" class="hidden px-5 py-2.5 rounded-full btn-magic btn-blue text-sm font-bold flex items-center gap-2">
+                        <span>✏️</span> Quay lại chỉnh sửa
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- =====================================================================
+         FIREBASE FIRESTORE + TOÀN BỘ LOGIC ỨNG DỤNG
+         ===================================================================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, doc, addDoc, getDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Khởi tạo cấu hình Firebase từ môi trường
+        const appId = typeof __app_id !== "undefined" ? __app_id : "birthday-magic-app";
+        const firebaseConfig = typeof __firebase_config !== "undefined" ? JSON.parse(__firebase_config) : null;
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        let firebaseReadyPromise = null;
+
+        async function initFirebase() {
+            if (!firebaseConfig) {
+                console.warn("Không tìm thấy cấu hình Firebase.");
+                return null;
+            }
+            try {
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
+                    currentUser = cred.user;
+                } else {
+                    const cred = await signInAnonymously(auth);
+                    currentUser = cred.user;
+                }
+                return { db, user: currentUser };
+            } catch (err) {
+                console.error("Lỗi khởi tạo Firebase:", err);
+                return null;
+            }
+        }
+        firebaseReadyPromise = initFirebase();
+
+        /* =====================================================================
+           TRẠNG THÁI ỨNG DỤNG
+           ===================================================================== */
+        let uploadedPhotos = [];
+        let customMusicDataUrl = null;
+        let currentGiftData = null;
+        let isPreviewMode = false;
+
+        // Trạng thái nhạc 3 tầng
+        let audioEl = null;
+        let audioCtx = null;
+        let melodyTimeout = null;
+        let isMusicPlaying = false;
+        let isCreatorPreviewing = false;
+
+        // Trạng thái mini game
+        let catCaughtCount = 0;
+        const balloonMessages = [
+            "Chúc bạn luôn tươi cười rạng rỡ như ánh nắng ban mai và gặp thật nhiều may mắn! 🌸✨",
+            "Mong rằng tuổi mới sẽ mang đến cho bạn những chuyến đi tuyệt vời và thật nhiều niềm vui! 🎈💜",
+            "Chúc mọi ước mơ thầm kín của bạn trong năm nay đều nhẹ nhàng trở thành hiện thực! 💖🌈"
+        ];
+        const DEFAULT_MAIN_PHOTO = "https://placehold.co/480x480/ffd6e8/6b3e6b?text=Happy+Birthday+%F0%9F%8E%80";
+
+        /* =====================================================================
+           HIỆU ỨNG EMOJI BAY NỀN & TOAST
+           ===================================================================== */
+        function initFloatingEmojis() {
+            const layer = document.getElementById("floatingLayer");
+            const emojis = ["🐱", "🎀", "💖", "✨", "🌸", "🐾", "💜", "🩵"];
+            for (let i = 0; i < 18; i++) {
+                const el = document.createElement("span");
+                el.className = "floating-emoji";
+                el.textContent = emojis[i % emojis.length];
+                el.style.left = Math.random() * 96 + "vw";
+                el.style.fontSize = (18 + Math.random() * 18) + "px";
+                el.style.animationDuration = (10 + Math.random() * 12) + "s";
+                el.style.animationDelay = (-Math.random() * 15) + "s";
+                layer.appendChild(el);
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(msg, icon = "🎀") {
+            const box = document.getElementById("toastBox");
+            document.getElementById("toastIcon").textContent = icon;
+            document.getElementById("toastMsg").textContent = msg;
+            box.classList.add("show");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => box.classList.remove("show"), 3500);
+        }
+
+        /* =====================================================================
+           HIỆU ỨNG PHÁO GIẤY CONFETTI
+           ===================================================================== */
+        const confettiCanvas = document.getElementById("confettiCanvas");
+        const cCtx = confettiCanvas.getContext("2d");
+        let confettiPieces = [];
+        let confettiAnimId = null;
+
+        function resizeConfettiCanvas() {
+            confettiCanvas.width = window.innerWidth;
+            confettiCanvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeConfettiCanvas);
+        resizeConfettiCanvas();
+
+        function launchConfetti(count = 90) {
+            const colors = ["#ff70a6", "#c89bff", "#62b6ff", "#ffd166", "#ff99c8", "#a0e7e5"];
+            for (let i = 0; i < count; i++) {
+                confettiPieces.push({
+                    x: Math.random() * confettiCanvas.width,
+                    y: -20 - Math.random() * 120,
+                    size: 6 + Math.random() * 7,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    speedY: 2.8 + Math.random() * 3.8,
+                    speedX: (Math.random() - 0.5) * 3.2,
+                    rot: Math.random() * 360,
+                    rotSpeed: (Math.random() - 0.5) * 9,
+                    shape: Math.random() > 0.45 ? "rect" : "circle"
+                });
+            }
+            if (!confettiAnimId) animateConfetti();
+        }
+        window.launchConfetti = launchConfetti;
+
+        function animateConfetti() {
+            cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+            confettiPieces.forEach((p, idx) => {
+                p.y += p.speedY;
+                p.x += p.speedX;
+                p.rot += p.rotSpeed;
+                cCtx.save();
+                cCtx.translate(p.x, p.y);
+                cCtx.rotate((p.rot * Math.PI) / 180);
+                cCtx.fillStyle = p.color;
+                if (p.shape === "rect") {
+                    cCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                } else {
+                    cCtx.beginPath();
+                    cCtx.arc(0, 0, p.size / 2, 0, Math.PI * 2);
+                    cCtx.fill();
+                }
+                cCtx.restore();
+                if (p.y > confettiCanvas.height + 30) confettiPieces.splice(idx, 1);
+            });
+            if (confettiPieces.length > 0) {
+                confettiAnimId = requestAnimationFrame(animateConfetti);
+            } else {
+                confettiAnimId = null;
+            }
+        }
+
+        /* =====================================================================
+           HỆ THỐNG ÂM NHẠC 3 TẦNG (UPLOAD → ./birthday.mp3 → WEB AUDIO API)
+           ===================================================================== */
+        function ensureAudioContext() {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            if (!audioCtx) audioCtx = new AudioCtx();
+            if (audioCtx.state === "suspended") {
+                audioCtx.resume().catch(() => {});
+            }
+            return audioCtx;
+        }
+
+        function stopAllMusic() {
+            if (audioEl) {
+                audioEl.pause();
+                audioEl.currentTime = 0;
+            }
+            if (melodyTimeout) {
+                clearTimeout(melodyTimeout);
+                melodyTimeout = null;
+            }
+        }
+
+        function playMusicBoxNote(freq, duration = 0.55) {
+            const ctx = ensureAudioContext();
+            if (!ctx) return;
+            const now = ctx.currentTime;
+            const osc1 = ctx.createOscillator();
+            const osc2 = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            osc1.type = "sine";
+            osc1.frequency.setValueAtTime(freq, now);
+            osc2.type = "triangle";
+            osc2.frequency.setValueAtTime(freq * 2, now);
+
+            gain.gain.setValueAtTime(0.001, now);
+            gain.gain.exponentialRampToValueAtTime(0.11, now + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+            osc1.connect(gain);
+            osc2.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + duration + 0.03);
+            osc2.stop(now + duration + 0.03);
+        }
+
+        function startWebAudioMelody() {
+            if (melodyTimeout) clearTimeout(melodyTimeout);
+            ensureAudioContext();
+
+            const melody = [
+                [261.63, 350], [261.63, 250], [293.66, 600], [261.63, 600], [349.23, 600], [329.63, 950],
+                [261.63, 350], [261.63, 250], [293.66, 600], [261.63, 600], [392.00, 600], [349.23, 950],
+                [261.63, 350], [261.63, 250], [523.25, 600], [440.00, 600], [349.23, 600], [329.63, 600], [293.66, 850],
+                [466.16, 350], [466.16, 250], [440.00, 600], [349.23, 600], [392.00, 600], [349.23, 1150]
+            ];
+            let i = 0;
+            const loop = () => {
+                if (!isMusicPlaying && !isCreatorPreviewing) return;
+                const [freq, ms] = melody[i % melody.length];
+                playMusicBoxNote(freq, Math.max(0.45, ms / 880));
+                i++;
+                melodyTimeout = setTimeout(loop, ms);
+            };
+            loop();
+        }
+
+        function tryPlayAudioUrl(url, onFail) {
+            try {
+                if (audioEl) audioEl.pause();
+                audioEl = new Audio(url);
+                audioEl.loop = true;
+                audioEl.preload = "auto";
+                const playPromise = audioEl.play();
+                if (playPromise !== undefined) {
+                    playPromise.catch(() => onFail());
+                }
+                audioEl.onerror = () => onFail();
+            } catch (err) {
+                onFail();
+            }
+        }
+
+        function playThreeTierMusic(customSrc) {
+            ensureAudioContext();
+            if (melodyTimeout) {
+                clearTimeout(melodyTimeout);
+                melodyTimeout = null;
+            }
+            if (customSrc) {
+                tryPlayAudioUrl(customSrc, () => {
+                    tryPlayAudioUrl("./birthday.mp3", () => startWebAudioMelody());
+                });
+                return;
+            }
+            tryPlayAudioUrl("./birthday.mp3", () => startWebAudioMelody());
+        }
+
+        function updateFloatingMusicUI(playing) {
+            const btn = document.getElementById("floatingMusicBtn");
+            const icon = document.getElementById("musicIcon");
+            const wave = document.getElementById("musicWave");
+            const label = document.getElementById("musicLabel");
+            btn.classList.remove("hidden");
+
+            if (playing) {
+                btn.classList.add("music-playing");
+                icon.textContent = "🎵";
+                wave.classList.remove("hidden");
+                wave.classList.add("flex");
+                label.textContent = "Đang phát";
+            } else {
+                btn.classList.remove("music-playing");
+                icon.textContent = "🔇";
+                wave.classList.add("hidden");
+                wave.classList.remove("flex");
+                label.textContent = "Đã tắt";
+            }
+        }
+
+        window.toggleGlobalMusic = function () {
+            if (isMusicPlaying) {
+                isMusicPlaying = false;
+                stopAllMusic();
+                updateFloatingMusicUI(false);
+            } else {
+                isMusicPlaying = true;
+                updateFloatingMusicUI(true);
+                const src = currentGiftData && currentGiftData.music ? currentGiftData.music : null;
+                playThreeTierMusic(src);
+            }
+        };
+
+        window.toggleCreatorPreviewMusic = function () {
+            const btn = document.getElementById("previewMusicBtn");
+            if (isCreatorPreviewing) {
+                isCreatorPreviewing = false;
+                stopAllMusic();
+                btn.textContent = "▶️ Nghe thử nhạc";
+                return;
+            }
+            isCreatorPreviewing = true;
+            isMusicPlaying = false;
+            btn.textContent = "⏹️ Dừng nghe thử";
+            playThreeTierMusic(customMusicDataUrl);
+            showToast("Đang phát thử nhạc nền!", "🎶");
+        };
+
+        /* =====================================================================
+           CHẾ ĐỘ NGƯỜI TẠO: NÉN ẢNH JPEG 0.65 & LƯU FIRESTORE THẬT
+           ===================================================================== */
+        function compressImageFile(file, maxSize = 520, quality = 0.65) {
+            return new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image();
+                    img.onload = () => {
+                        let w = img.width;
+                        let h = img.height;
+                        if (w > h && w > maxSize) {
+                            h = Math.round((h * maxSize) / w);
+                            w = maxSize;
+                        } else if (h >= w && h > maxSize) {
+                            w = Math.round((w * maxSize) / h);
+                            h = maxSize;
+                        }
+                        const canvas = document.createElement("canvas");
+                        canvas.width = w;
+                        canvas.height = h;
+                        const ctx = canvas.getContext("2d");
+                        ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL("image/jpeg", quality));
+                    };
+                    img.onerror = () => resolve(null);
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            });
+        }
+
+        window.handlePhotosUpload = async function (event) {
+            const files = Array.from(event.target.files || []);
+            if (!files.length) return;
+            const remaining = 8 - uploadedPhotos.length;
+            if (remaining <= 0) {
+                showToast("Bạn chỉ có thể tải tối đa 8 ảnh!", "📸");
+                return;
+            }
+            const toProcess = files.slice(0, remaining);
+            for (const f of toProcess) {
+                const compressed = await compressImageFile(f, 520, 0.65);
+                if (compressed) uploadedPhotos.push(compressed);
+            }
+            event.target.value = "";
+            renderPhotoPreviews();
+            showToast(`Đã thêm ${toProcess.length} ảnh kỷ niệm!`, "✨");
+        };
+
+        function renderPhotoPreviews() {
+            const grid = document.getElementById("photoPreviewGrid");
+            const label = document.getElementById("photoCountLabel");
+            label.textContent = `${uploadedPhotos.length} / 8`;
+            grid.innerHTML = "";
+            uploadedPhotos.forEach((src, index) => {
+                const div = document.createElement("div");
+                div.className = "relative group rounded-xl overflow-hidden border-2 border-pink-200 aspect-square bg-white shadow-sm";
+                div.innerHTML = `
+                    <img src="${src}" class="w-full h-full object-cover" alt="Ảnh ${index + 1}">
+                    ${index === 0 ? '<span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-pink-500/90 text-white text-[9px] font-bold">Chính</span>' : ''}
+                    <button type="button" onclick="removePhoto(${index})"
+                            class="absolute top-1 right-1 w-5 h-5 rounded-full bg-rose-500 text-white text-xs font-bold flex items-center justify-center opacity-90 hover:opacity-100">×</button>
+                `;
+                grid.appendChild(div);
+            });
+        }
+
+        window.removePhoto = function (index) {
+            uploadedPhotos.splice(index, 1);
+            renderPhotoPreviews();
+        };
+
+        window.handleMusicUpload = function (event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                customMusicDataUrl = e.target.result;
+                document.getElementById("musicFileName").textContent = file.name.slice(0, 26);
+                document.getElementById("clearMusicBtn").classList.remove("hidden");
+                showToast("Đã chọn nhạc nền! Bấm 'Nghe thử nhạc' để kiểm tra.", "🎵");
+            };
+            reader.readAsDataURL(file);
+        };
+
+        window.clearCustomMusic = function () {
+            customMusicDataUrl = null;
+            if (isCreatorPreviewing) window.toggleCreatorPreviewMusic();
+            document.getElementById("musicInput").value = "";
+            document.getElementById("musicFileName").textContent = "Chọn MP3 / M4A / WAV / OGG";
+            document.getElementById("clearMusicBtn").classList.add("hidden");
+        };
+
+        function collectCreatorData(includeMusic = true) {
+            return {
+                recipient: document.getElementById("recipientName").value.trim() || "Bạn Yêu",
+                sender: document.getElementById("senderName").value.trim() || "Người Bí Mật",
+                message: document.getElementById("birthdayMessage").value.trim() || "Chúc mừng sinh nhật thật vui vẻ, rạng rỡ và tràn ngập hạnh phúc nhé! 💖🎉",
+                photos: uploadedPhotos.slice(0, 8),
+                music: includeMusic ? customMusicDataUrl : null,
+                createdAt: Date.now()
+            };
+        }
+
+        window.previewGift = function () {
+            if (isCreatorPreviewing) window.toggleCreatorPreviewMusic();
+            isPreviewMode = true;
+            currentGiftData = collectCreatorData(true);
+            enterRecipientMode();
+        };
+
+        window.generateShareLink = async function () {
+            const btn = document.getElementById("createLinkBtn");
+            const resultBox = document.getElementById("shareResultBox");
+            const statusText = document.getElementById("shareStatusText");
+            const docBadge = document.getElementById("shareDocIdBadge");
+            const input = document.getElementById("shareLinkInput");
+            const noticeEl = document.getElementById("shareMusicNotice");
+
+            btn.disabled = true;
+            btn.innerHTML = `<span>⏳</span> Đang lưu lên đám mây...`;
+            resultBox.classList.remove("hidden");
+            statusText.textContent = "⏳ Đang lưu dữ liệu thiệp sinh nhật lên đám mây...";
+            statusText.className = "text-xs font-bold text-purple-600";
+            noticeEl.classList.add("hidden");
+
+            try {
+                await firebaseReadyPromise;
+                if (!db || !currentUser) {
+                    throw new Error("Chưa kết nối được với máy chủ lưu trữ đám mây.");
+                }
+
+                // Kiểm tra dung lượng file nhạc để đảm bảo vừa giới hạn 1MB của Firestore document
+                let includeMusic = !!customMusicDataUrl;
+                let musicNotice = "";
+                if (customMusicDataUrl && customMusicDataUrl.length > 260000) {
+                    includeMusic = false;
+                    musicNotice = "Lưu ý: File nhạc tải lên vượt giới hạn lưu trữ đám mây nên người nhận sẽ tự động nghe ./birthday.mp3 hoặc hộp nhạc Happy Birthday.";
+                }
+
+                const payload = collectCreatorData(includeMusic);
+                // Kiểm tra tổng kích thước JSON
+                const approxSize = JSON.stringify(payload).length;
+                if (approxSize > 950000) {
+                    throw new Error("Tổng dung lượng ảnh quá lớn (> 950KB). Vui lòng giảm bớt số lượng ảnh hoặc chọn ảnh nhẹ hơn.");
+                }
+
+                const giftsCol = collection(db, "artifacts", appId, "public", "data", "gifts");
+                const docRef = await addDoc(giftsCol, payload);
+
+                const shareUrl = `${window.location.origin}${window.location.pathname}?id=${docRef.id}`;
+                input.value = shareUrl;
+                docBadge.textContent = `ID: ${docRef.id}`;
+                statusText.textContent = "✅ Đã lưu thành công lên đám mây!";
+                statusText.className = "text-xs font-bold text-emerald-600";
+
+                if (musicNotice) {
+                    noticeEl.textContent = musicNotice;
+                    noticeEl.classList.remove("hidden");
+                }
+
+                window.copyShareLink();
+            } catch (err) {
+                console.error("Lỗi lưu Firestore:", err);
+                statusText.textContent = "❌ Lưu thất bại: " + (err.message || "Vui lòng thử lại.");
+                statusText.className = "text-xs font-bold text-rose-600";
+                showToast("Không thể lưu thiệp lên đám mây!", "⚠️");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<span>🔗</span> Tạo &amp; Lấy Link Chia Sẻ`;
+            }
+        };
+
+        window.copyShareLink = function () {
+            const input = document.getElementById("shareLinkInput");
+            if (!input.value) return;
+            input.select();
+            input.setSelectionRange(0, 99999);
+            try {
+                document.execCommand("copy");
+                showToast("Đã sao chép link chia sẻ thật!", "🔗");
+            } catch (err) {
+                showToast("Hãy nhấn giữ ô link để sao chép!", "ℹ️");
+            }
+        };
+
+        /* =====================================================================
+           CHẾ ĐỘ NGƯỜI NHẬN: MỞ HỘP QUÀ, 3 MINI GAME & THIỆP CUỐI
+           ===================================================================== */
+        function hideAllViews() {
+            ["loadingView", "errorView", "creatorView", "giftIntroView", "miniGamesView", "finalCardView"].forEach(id => {
+                document.getElementById(id).classList.add("hidden");
+            });
+        }
+
+        function enterRecipientMode() {
+            hideAllViews();
+            const intro = document.getElementById("giftIntroView");
+            intro.classList.remove("hidden");
+            document.getElementById("introGreeting").textContent =
+                `Gửi đến ${currentGiftData.recipient} một hộp quà bí mật thật đặc biệt 🐱💖`;
+
+            const wrapper = document.getElementById("giftBoxWrapper");
+            wrapper.classList.remove("gift-open-anim");
+            wrapper.classList.add("gift-wiggle");
+        }
+
+        window.openGiftBox = function () {
+            isMusicPlaying = true;
+            updateFloatingMusicUI(true);
+            playThreeTierMusic(currentGiftData && currentGiftData.music ? currentGiftData.music : null);
+
+            const wrapper = document.getElementById("giftBoxWrapper");
+            wrapper.classList.remove("gift-wiggle");
+            wrapper.classList.add("gift-open-anim");
+            launchConfetti(100);
+
+            setTimeout(() => {
+                document.getElementById("giftIntroView").classList.add("hidden");
+                startMiniGames();
+            }, 680);
+        };
+
+        function startMiniGames() {
+            document.getElementById("miniGamesView").classList.remove("hidden");
+            catCaughtCount = 0;
+            document.getElementById("catScore").textContent = "0";
+            document.getElementById("balloonMessageBox").classList.add("hidden");
+            document.getElementById("quizFeedback").classList.add("hidden");
+            window.goToGame(1);
+            moveCatRandomly();
+        }
+
+        window.goToGame = function (num) {
+            document.getElementById("game1").classList.toggle("hidden", num !== 1);
+            document.getElementById("game2").classList.toggle("hidden", num !== 2);
+            document.getElementById("game3").classList.toggle("hidden", num !== 3);
+            document.getElementById("gameStepTitle").textContent = `Thử thách ${num} / 3`;
+
+            document.getElementById("dot1").className = "w-3.5 h-3.5 rounded-full transition-all " + (num >= 1 ? "bg-pink-500 scale-110" : "bg-pink-200");
+            document.getElementById("dot2").className = "w-3.5 h-3.5 rounded-full transition-all " + (num >= 2 ? "bg-purple-500 scale-110" : "bg-pink-200");
+            document.getElementById("dot3").className = "w-3.5 h-3.5 rounded-full transition-all " + (num >= 3 ? "bg-sky-500 scale-110" : "bg-pink-200");
+        };
+
+        function moveCatRandomly() {
+            const arena = document.getElementById("catArena");
+            const cat = document.getElementById("catBtn");
+            const maxX = Math.max(20, arena.clientWidth - 72);
+            const maxY = Math.max(20, arena.clientHeight - 72);
+            cat.style.left = (10 + Math.random() * (maxX - 10)) + "px";
+            cat.style.top = (10 + Math.random() * (maxY - 10)) + "px";
+        }
+
+        window.catchCat = function () {
+            catCaughtCount++;
+            document.getElementById("catScore").textContent = String(catCaughtCount);
+            if (catCaughtCount >= 5) {
+                launchConfetti(50);
+                showToast("Giỏi quá! Bạn đã bắt được chú mèo 🐱🎉", "🎉");
+                setTimeout(() => window.goToGame(2), 650);
+            } else {
+                moveCatRandomly();
+            }
+        };
+
+        window.pickBalloon = function (idx, btnEl) {
+            launchConfetti(40);
+            const box = document.getElementById("balloonMessageBox");
+            const text = document.getElementById("balloonMessageText");
+            text.textContent = balloonMessages[idx % balloonMessages.length];
+            box.classList.remove("hidden");
+            btnEl.style.transform = "scale(1.12)";
+        };
+
+        window.answerQuiz = function (isCorrect) {
+            const fb = document.getElementById("quizFeedback");
+            fb.classList.remove("hidden");
+            if (isCorrect) {
+                fb.className = "mt-4 text-sm font-bold text-pink-600";
+                fb.textContent = "🎉 Chính xác 100%! Đang mở thiệp sinh nhật bí mật...";
+                launchConfetti(140);
+                setTimeout(() => showFinalCard(), 900);
+            } else {
+                fb.className = "mt-4 text-sm font-bold text-amber-600";
+                fb.textContent = "Suýt đúng rồi! Thử chọn lại đáp án khác nha 😉";
+            }
+        };
+
+        function showFinalCard() {
+            hideAllViews();
+            const finalView = document.getElementById("finalCardView");
+            finalView.classList.remove("hidden");
+
+            document.getElementById("finalRecipient").textContent = currentGiftData.recipient;
+            document.getElementById("finalSender").textContent = currentGiftData.sender;
+            document.getElementById("finalMessage").textContent = currentGiftData.message;
+
+            document.getElementById("backToCreatorBtn").classList.toggle("hidden", !isPreviewMode);
+
+            const photos = currentGiftData.photos && currentGiftData.photos.length > 0
+                ? currentGiftData.photos
+                : [DEFAULT_MAIN_PHOTO];
+
+            document.getElementById("mainPhotoImg").src = photos[0];
+
+            const orbit = document.getElementById("polaroidOrbit");
+            const mobileGrid = document.getElementById("mobilePolaroidGrid");
+            orbit.innerHTML = "";
+            mobileGrid.innerHTML = "";
+
+            const extraPhotos = photos.slice(1, 8);
+            const positions = [
+                { top: "2%", left: "3%", rot: "-10deg", dx: "8px", dy: "-10px" },
+                { top: "4%", right: "3%", rot: "9deg", dx: "-7px", dy: "-12px" },
+                { bottom: "4%", left: "5%", rot: "7deg", dx: "9px", dy: "-8px" },
+                { bottom: "2%", right: "4%", rot: "-8deg", dx: "-8px", dy: "-9px" },
+                { top: "38%", left: "0%", rot: "-12deg", dx: "6px", dy: "10px" },
+                { top: "36%", right: "0%", rot: "11deg", dx: "-6px", dy: "10px" },
+                { bottom: "28%", left: "14%", rot: "6deg", dx: "5px", dy: "-12px" }
+            ];
+
+            extraPhotos.forEach((src, i) => {
+                const pos = positions[i % positions.length];
+
+                const desk = document.createElement("div");
+                desk.className = "hidden sm:block polaroid polaroid-float fade-in-pop absolute w-24 md:w-28";
+                desk.style.animationDelay = `${i * 0.22}s`;
+                desk.style.setProperty("--rot", pos.rot);
+                desk.style.setProperty("--dx", pos.dx);
+                desk.style.setProperty("--dy", pos.dy);
+                if (pos.top) desk.style.top = pos.top;
+                if (pos.bottom) desk.style.bottom = pos.bottom;
+                if (pos.left) desk.style.left = pos.left;
+                if (pos.right) desk.style.right = pos.right;
+                desk.innerHTML = `<img src="${src}" class="w-full aspect-square object-cover rounded-sm" alt="Kỷ niệm ${i + 2}">`;
+                orbit.appendChild(desk);
+
+                const mob = document.createElement("div");
+                mob.className = "polaroid w-20 fade-in-pop";
+                mob.style.transform = `rotate(${pos.rot})`;
+                mob.style.animationDelay = `${i * 0.15}s`;
+                mob.innerHTML = `<img src="${src}" class="w-full aspect-square object-cover rounded-sm" alt="Kỷ niệm ${i + 2}">`;
+                mobileGrid.appendChild(mob);
+            });
+        }
+
+        window.backToCreator = function () {
+            stopAllMusic();
+            isMusicPlaying = false;
+            document.getElementById("floatingMusicBtn").classList.add("hidden");
+            hideAllViews();
+            document.getElementById("creatorView").classList.remove("hidden");
+        };
+
+        /* =====================================================================
+           KHỞI ĐỘNG ỨNG DỤNG: KIỂM TRA THAM SỐ ?id=... TRÊN URL
+           ===================================================================== */
+        async function bootApp() {
+            initFloatingEmojis();
+            const params = new URLSearchParams(window.location.search);
+            const giftId = params.get("id");
+
+            if (giftId) {
+                hideAllViews();
+                document.getElementById("loadingView").classList.remove("hidden");
+                try {
+                    await firebaseReadyPromise;
+                    if (!db || !currentUser) {
+                        throw new Error("Không thể kết nối máy chủ để tải món quà.");
+                    }
+                    const giftDocRef = doc(db, "artifacts", appId, "public", "data", "gifts", giftId);
+                    const snap = await getDoc(giftDocRef);
+                    if (!snap.exists()) {
+                        throw new Error("Món quà không tồn tại hoặc đường link đã sai.");
+                    }
+                    currentGiftData = snap.data();
+                    isPreviewMode = false;
+                    enterRecipientMode();
+                } catch (err) {
+                    console.error("Lỗi tải thiệp từ Firestore:", err);
+                    hideAllViews();
+                    document.getElementById("errorMessage").textContent = err.message || "Không thể tải dữ liệu món quà.";
+                    document.getElementById("errorView").classList.remove("hidden");
+                }
+                return;
+            }
+
+            // Không có ?id=... -> Mở chế độ người tạo
+            hideAllViews();
+            document.getElementById("creatorView").classList.remove("hidden");
+        }
+
+        bootApp();
+    </script>
+</body>
+</html>
